@@ -1,0 +1,16 @@
+{
+  "name": "supplement-store",
+  "version": "1.0.0",
+  "description": "Full-stack MERN supplement store",
+  "scripts": {
+    "install-all": "npm install && cd server && npm install && cd ../client && npm install",
+    "dev": "concurrently \"npm run server\" \"npm run client\"",
+    "server": "cd server && npm run dev",
+    "client": "cd client && npm start",
+    "build": "cd client && npm run build",
+    "seed": "curl -X POST http://localhost:5000/api/products/seed/data"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.0"
+  }
+}

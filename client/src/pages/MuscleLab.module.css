@@ -1,0 +1,311 @@
+.container {
+  min-height: 100vh;
+  background: #0d0d0d;
+  color: #e8e8e8;
+  display: flex;
+  flex-direction: column;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+/* ── Header (Hevy-inspired: compact, dark, clean) ── */
+.header {
+  padding: 20px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  background: #111111;
+}
+
+.header h1 {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #fff;
+  margin: 0;
+}
+
+.header p {
+  color: #666;
+  font-size: 13px;
+  letter-spacing: 0.5px;
+  margin: 4px 0 0;
+}
+
+.backLink {
+  color: #4d9aff;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 8px;
+  transition: color 0.2s;
+}
+
+.backLink:hover {
+  color: #70b0ff;
+}
+
+/* ── Main Layout ── */
+.mainLayout {
+  flex: 1;
+  display: flex;
+  position: relative;
+  overflow: hidden;
+}
+
+.canvasWrapper {
+  flex: 1;
+  position: relative;
+  cursor: grab;
+  background: #0d0d0d;
+}
+
+.canvasWrapper:active {
+  cursor: grabbing;
+}
+
+/* ── Instructions pill (Hevy style: very subtle) ── */
+.instructions {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(30,30,30,0.9);
+  padding: 8px 20px;
+  border-radius: 20px;
+  border: 1px solid rgba(255,255,255,0.08);
+  backdrop-filter: blur(12px);
+  pointer-events: none;
+}
+
+.instructions p {
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: #777;
+  margin: 0;
+}
+
+/* ── Side Menu (Hevy-inspired: clean cards) ── */
+.sideMenu {
+  width: 280px;
+  background: #111111;
+  border-left: 1px solid rgba(255,255,255,0.06);
+  padding: 24px 16px;
+  overflow-y: auto;
+}
+
+.sideMenu h3 {
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  color: #555;
+  margin-bottom: 16px;
+  text-transform: uppercase;
+  padding: 0 8px;
+}
+
+.quickList {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.menuItem {
+  background: transparent;
+  border: none;
+  padding: 12px 12px;
+  border-radius: 8px;
+  color: #999;
+  text-align: left;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.menuItem:hover {
+  background: rgba(255,255,255,0.04);
+  color: #ddd;
+}
+
+.active {
+  background: rgba(77, 154, 255, 0.12) !important;
+  color: #4d9aff !important;
+  font-weight: 600;
+}
+
+/* ── Info Panel (Hevy-inspired: slide-in, clean sections) ── */
+.infoPanel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 400px;
+  height: 100%;
+  background: #111111;
+  border-left: 1px solid rgba(255,255,255,0.08);
+  box-shadow: -10px 0 40px rgba(0,0,0,0.5);
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  animation: slideIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes slideIn {
+  from { transform: translateX(100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+.closeBtn {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: rgba(255,255,255,0.05);
+  border: none;
+  color: #777;
+  font-size: 20px;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.closeBtn:hover {
+  color: #fff;
+  background: rgba(255,255,255,0.1);
+}
+
+.panelContent {
+  padding: 48px 28px 28px;
+  overflow-y: auto;
+}
+
+/* Hevy uses colored chips / badges */
+.badge {
+  background: rgba(77, 154, 255, 0.12);
+  color: #4d9aff;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  margin-bottom: 16px;
+  display: inline-block;
+}
+
+.infoPanel h2 {
+  font-size: 24px;
+  margin-bottom: 12px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.description {
+  color: #777;
+  line-height: 1.6;
+  font-size: 14px;
+  margin-bottom: 28px;
+}
+
+.section {
+  margin-bottom: 28px;
+}
+
+.section h3 {
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  color: #555;
+  margin-bottom: 14px;
+  text-transform: uppercase;
+}
+
+.exerciseList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.exerciseList li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  color: #ccc;
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  background: #4d9aff;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.supplementGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.supCard {
+  background: rgba(255,255,255,0.02);
+  border: 1px solid rgba(255,255,255,0.05);
+  border-radius: 10px;
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transition: all 0.15s;
+}
+
+.supCard:hover {
+  border-color: rgba(77, 154, 255, 0.2);
+  background: rgba(77, 154, 255, 0.04);
+}
+
+.supIcon {
+  font-size: 20px;
+  background: rgba(77, 154, 255, 0.08);
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+.supCard p {
+  margin: 0;
+  font-weight: 600;
+  font-size: 13px;
+  flex: 1;
+}
+
+.viewLink {
+  color: #4d9aff;
+  font-size: 12px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.2s;
+}
+
+.viewLink:hover {
+  color: #70b0ff;
+}
+
+/* ── Responsive ── */
+@media (max-width: 1024px) {
+  .sideMenu { display: none; }
+  .infoPanel { width: 100%; }
+}
+
+@media (max-width: 600px) {
+  .header h1 { font-size: 18px; }
+  .panelContent { padding: 32px 20px; }
+}
